@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead Dashboard — Chatbot Prototype</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f2f5; padding: 24px; color: #1a1a2e; }
+    h1 { font-size: 24px; margin-bottom: 4px; }
+    .sub { color: #666; margin-bottom: 24px; font-size: 14px; }
+    .stats { display: flex; gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: #fff; border-radius: 12px; padding: 16px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .stat-card .num { font-size: 28px; font-weight: 700; color: #1a3a5c; }
+    .stat-card .label { font-size: 12px; color: #888; margin-top: 2px; }
+    .lead { background: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .lead h3 { font-size: 15px; margin-bottom: 4px; }
+    .lead .meta { font-size: 12px; color: #888; display: flex; gap: 16px; flex-wrap: wrap; }
+    .lead .meta span { display: flex; align-items: center; gap: 4px; }
+    .tag { display: inline-block; background: #e8f0fe; color: #1a3a5c; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+    .empty { text-align: center; padding: 60px 20px; color: #888; }
+    .empty .icon { font-size: 48px; margin-bottom: 12px; }
+    .refresh { background: #1a3a5c; color: #fff; border: none; padding: 8px 20px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+    #leadsContainer { max-width: 600px; }
+    .lead-msg { margin-top: 8px; padding: 8px 12px; background: #f8f9fc; border-radius: 8px; font-size: 13px; color: #555; }
+    .time { font-size: 11px; color: #aaa; }
+  </style>
+</head>
+<body>
+  <div style="display:flex;justify-content:space-between;align-items:start;max-width:600px;">
+    <div>
+      <h1>📋 Lead Dashboard</h1>
+      <p class="sub">Real-time leads captured by the chatbot</p>
+    </div>
+    <button class="refresh" onclick="loadLeads()">🔄 Refresh</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div id="leadsContainer"><div class="empty"><div class="icon">📭</div><p>No leads yet. Open the demo and fill out the chatbot form.</p></div></div>
+
+  <script>
+    async function loadLeads() {
+      try {
+        const res = await fetch('/api/leads')
+        const leads = await res.json()
+        const container = document.getElementById('leadsContainer')
+        const stats = document.getElementById('stats')
+
+        stats.innerHTML = `
+          <div class="stat-card"><div class="num">${leads.length}</div><div class="label">Total Leads</div></div>
+          <div class="stat-card"><div class="num">${leads.filter(l => l.service).length}</div><div class="label">With Service Interest</div></div>
+        `
+
+        if (leads.length === 0) {
+          container.innerHTML = `<div class="empty"><div class="icon">📭</div><p>No leads yet. Open the demo and fill out the chatbot form.</p></div>`
+          return
+        }
+
+        container.innerHTML = leads.reverse().map(l => `
+          <div class="lead">
+            <div style="display:flex;justify-content:space-between;">
+              <h3>${l.name || 'Unknown'}</h3>
+              <span class="time">${new Date(l.captured_at).toLocaleString()}</span>
+            </div>
+            <div class="meta">
+              <span>📞 ${l.phone || '—'}</span>
+              <span>✉️ ${l.email || '—'}</span>
+              ${l.service ? `<span class="tag">${l.service}</span>` : ''}
+              ${l.property ? `<span class="tag">${l.property}</span>` : ''}
+            </div>
+            ${l.message ? `<div class="lead-msg">💬 ${l.message}</div>` : ''}
+          </div>
+        `).join('')
+      } catch (e) {
+        document.getElementById('leadsContainer').innerHTML = `<div class="empty">⚠️ Can't connect to server. Make sure server.py is running.</div>`
+      }
+    }
+    loadLeads()
+    setInterval(loadLeads, 5000)
+  </script>
+</body>
+</html>

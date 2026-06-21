@@ -1,0 +1,19 @@
+[
+  {
+    "name": "ashim",
+    "phone": "+97477888544",
+    "email": "email@email.com",
+    "service": "CCTV / Surveillance",
+    "property": "Villa / Residential",
+    "message": "dfef",
+    "source": "chatbot",
+    "page": "http://localhost:8800/demo.html",
+    "captured_at": "2026-06-21T09:17:15.827921"
+  },
+  {
+    "name": "Test User",
+    "phone": "+97412345678",
+    "source": "live_demo",
+    "captured_at": "2026-06-21T09:21:43.166391"
+  }
+]

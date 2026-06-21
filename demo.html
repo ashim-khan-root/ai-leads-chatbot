@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aman Link Security Systems — Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f8f9fa; color: #1a1a2e; }
+    .top-bar { background: #1a3a5c; color: #fff; padding: 8px 24px; display: flex; justify-content: space-between; font-size: 13px; }
+    .top-bar a { color: #fff; text-decoration: none; }
+    header { background: #fff; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo h1 { font-size: 20px; color: #1a3a5c; }
+    .logo span { color: #e8a838; }
+    .badge { background: #e8a838; color: #1a3a5c; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    nav { display: flex; gap: 24px; }
+    nav a { color: #1a3a5c; text-decoration: none; font-size: 14px; font-weight: 500; }
+    .hero { background: linear-gradient(135deg, #1a3a5c 0%, #2a5a8c 100%); color: #fff; padding: 80px 24px; text-align: center; }
+    .hero h2 { font-size: 36px; margin-bottom: 16px; }
+    .hero p { font-size: 18px; opacity: 0.9; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .hero-badge { display: inline-block; background: #e8a838; color: #1a3a5c; padding: 6px 20px; border-radius: 24px; font-weight: 700; font-size: 14px; margin-bottom: 20px; }
+    .btn { background: #e8a838; color: #1a3a5c; border: none; padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 16px; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-outline { background: transparent; border: 2px solid #fff; color: #fff; margin-left: 12px; }
+    section { padding: 60px 24px; max-width: 1100px; margin: 0 auto; }
+    .section-title { font-size: 28px; color: #1a3a5c; margin-bottom: 8px; text-align: center; }
+    .section-sub { color: #666; margin-bottom: 40px; text-align: center; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); text-align: center; }
+    .card .icon { font-size: 36px; margin-bottom: 12px; }
+    .card h3 { font-size: 16px; color: #1a3a5c; margin-bottom: 8px; }
+    .card p { font-size: 13px; color: #666; line-height: 1.5; }
+    .packages { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .package { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); text-align: center; border: 1px solid #eee; }
+    .package .price { font-size: 24px; font-weight: 700; color: #1a3a5c; margin: 12px 0; }
+    .package .name { font-size: 14px; color: #333; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; background: #fff; border-radius: 16px; padding: 40px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .stat { text-align: center; }
+    .stat .num { font-size: 32px; font-weight: 700; color: #1a3a5c; }
+    .stat .label { font-size: 13px; color: #666; margin-top: 4px; }
+    .footer { background: #1a3a5c; color: #fff; padding: 40px 24px; text-align: center; }
+    .footer p { opacity: 0.8; font-size: 14px; }
+    .phone-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 8px; margin-top: 16px; }
+    .moi-steps { background: #f0f4f8; border-radius: 12px; padding: 24px; margin-top: 24px; }
+    .moi-steps ol { padding-left: 20px; }
+    .moi-steps li { padding: 8px 0; font-size: 14px; color: #333; }
+    .note { background: #fff8e1; border-left: 4px solid #e8a838; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13px; color: #666; margin: 24px 0; }
+    @media (max-width: 768px) {
+      .hero h2 { font-size: 26px; }
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <span>MOI Approved Security Solutions</span>
+    <span><a href="tel:+97470007394">+974 7000 7394</a> | <a href="mailto:info@aman.qa">info@aman.qa</a></span>
+  </div>
+
+  <header>
+    <div class="logo">
+      <h1>AMAN <span>LINK</span></h1>
+      <div class="badge">MOI APPROVED</div>
+    </div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Services</a>
+      <a href="#">Products</a>
+      <a href="#">Projects</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">🔒 Qatar MOI Approved Since 2016</div>
+    <h2>Your Trusted Security Partner in Qatar</h2>
+    <p>CCTV systems, access control, smart home automation, and MOI compliance — all from one certified provider.</p>
+    <div>
+      <a href="#" class="btn" onclick="document.querySelector('#amanCbBtn').click(); return false;">Request Free Quote</a>
+      <a href="#" class="btn btn-outline">View Services</a>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">Comprehensive security solutions for residential, commercial, and industrial clients</p>
+    <div class="grid">
+      <div class="card"><div class="icon">📹</div><h3>CCTV Systems</h3><p>HD cameras, IP systems, night vision, and remote monitoring from top brands.</p></div>
+      <div class="card"><div class="icon">🛡️</div><h3>MOI Approval</h3><p>Full SSD compliance: drawings, installation, inspection, and certificate.</p></div>
+      <div class="card"><div class="icon">🔑</div><h3>Access Control</h3><p>Biometrics, card readers, smart locks, face recognition, and gate barriers.</p></div>
+      <div class="card"><div class="icon">🏠</div><h3>Smart Home</h3><p>Home automation, smart lighting, automated curtains, and energy management.</p></div>
+      <div class="card"><div class="icon">📞</div><h3>Intercom Systems</h3><p>Video intercoms, smart doorbells, and multi-tenant entry systems.</p></div>
+      <div class="card"><div class="icon">🌐</div><h3>Networking</h3><p>WiFi 6, structured cabling, switches, and full network infrastructure.</p></div>
+    </div>
+  </section>
+
+  <section style="background: #f0f4f8; padding: 60px 24px; max-width: 100%;">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <h2 class="section-title">Popular Packages</h2>
+      <p class="section-sub">Bundled solutions with free site survey and installation</p>
+      <div class="packages">
+        <div class="package"><div class="name">CCTV Premium Package</div><div class="price">3,499 QAR</div><div style="font-size:12px;color:#666;">8 cameras + NVR + installation</div></div>
+        <div class="package"><div class="name">Video Doorbell & Intercom</div><div class="price">1,799 QAR</div><div style="font-size:12px;color:#666;">Smart doorbell + indoor monitor</div></div>
+        <div class="package"><div class="name">Networking Package</div><div class="price">1,699 QAR</div><div style="font-size:12px;color:#666;">WiFi 6 router + cabling + setup</div></div>
+        <div class="package"><div class="name">Smart Door Lock</div><div class="price">1,399 QAR</div><div style="font-size:12px;color:#666;">Premium WiFi smart lock + install</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">MOI Approval Process</h2>
+    <p class="section-sub">How we make your CCTV system legally compliant in Qatar</p>
+    <div class="moi-steps">
+      <ol>
+        <li><strong>Appoint</strong> an MOI Approved Contractor (we're certified)</li>
+        <li><strong>Drawing Approval (DSA)</strong> — AutoCAD layouts submitted to SSD portal</li>
+        <li><strong>Installation</strong> with MOI-compliant hardware + 120-day RAID 5 storage</li>
+        <li><strong>Final Inspection (DIA)</strong> — MOI inspector verifies on-site</li>
+        <li><strong>Certificate Issued</strong> — full legal compliance</li>
+      </ol>
+    </div>
+    <div class="note">
+      ⏱️ Timeline: 2–4 weeks depending on project size. We handle all paperwork.
+    </div>
+  </section>
+
+  <section style="max-width: 800px;">
+    <div class="stats">
+      <div class="stat"><div class="num">14+</div><div class="label">Years Experience</div></div>
+      <div class="stat"><div class="num">500+</div><div class="label">Projects Completed</div></div>
+      <div class="stat"><div class="num">1,000+</div><div class="label">Happy Clients</div></div>
+      <div class="stat"><div class="num">24/7</div><div class="label">Support</div></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <p>© 2026 Aman Link Security Systems — MOI Approved Security Solutions in Qatar</p>
+    <div class="phone-badge">📞 +974 7000 7394 | 📧 info@aman.qa</div>
+  </div>
+
+  <script src="chatbot-widget.js"></script>
+  <script>
+    setTimeout(() => {
+      const btn = document.getElementById('amanCbBtn')
+      if (btn) btn.click()
+    }, 800)
+  </script>
+</body>
+</html>
