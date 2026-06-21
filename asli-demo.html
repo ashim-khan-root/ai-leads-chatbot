@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AsliElectronics — Product Chatbot Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: #f4f7f4; color: #1a1a2e; min-height: 100vh; display: flex; flex-direction: column; }
+    .top-bar { background: linear-gradient(135deg, #1a5632, #2a7a48); color: #fff; padding: 20px 24px; }
+    .top-bar h1 { font-size: 22px; font-weight: 700; }
+    .top-bar p { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.15); padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; margin-left: 8px; }
+    .container { max-width: 900px; margin: 0 auto; padding: 24px; flex: 1; }
+    .demo-note { background: #fff8e1; border: 1px solid #ffe082; border-radius: 12px; padding: 16px 20px; margin-bottom: 24px; font-size: 13px; line-height: 1.6; }
+    .demo-note strong { color: #e65100; }
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .demo-card { background: #fff; border-radius: 12px; padding: 16px; border: 1px solid #e0e8e0; transition: all 0.2s; cursor: pointer; text-decoration: none; color: inherit; display: block; }
+    .demo-card:hover { border-color: #1a5632; box-shadow: 0 4px 16px rgba(26,86,50,0.12); transform: translateY(-2px); }
+    .demo-card .cat { font-size: 24px; margin-bottom: 6px; }
+    .demo-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .demo-card p { font-size: 12px; color: #888; }
+    .demo-card .count { display: inline-block; background: #e8f5e9; color: #1a5632; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; margin-top: 6px; }
+    .footer { text-align: center; padding: 20px; font-size: 12px; color: #888; }
+    .footer a { color: #1a5632; text-decoration: none; font-weight: 600; }
+    .floating-hint { position: fixed; bottom: 96px; right: 100px; background: #fff; border: 1px solid #e0e8e0; border-radius: 12px; padding: 12px 16px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); max-width: 200px; animation: hintPulse 2s infinite; z-index: 99999; }
+    .floating-hint::after { content: ''; position: absolute; bottom: -8px; right: 28px; width: 14px; height: 14px; background: #fff; border-right: 1px solid #e0e8e0; border-bottom: 1px solid #e0e8e0; transform: rotate(45deg); }
+    @keyframes hintPulse { 0%,100% { opacity:1; } 50% { opacity:0.7; } }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <h1>🛡️ AsliElectronics <span class="badge">Product Chatbot Demo</span></h1>
+    <p>AI-powered product finder — clickable product cards with direct links</p>
+  </div>
+
+  <div class="container">
+    <div class="demo-note">
+      <strong>👇 Click the chat button</strong> in the bottom-right corner to try the product-aware chatbot.
+      Ask about <strong>"cameras"</strong>, <strong>"switches"</strong>, <strong>"speakers"</strong>, <strong>"door locks"</strong>, 
+      <strong>"cables"</strong>, or just say <strong>"show me products"</strong> — you'll get clickable product cards
+      that link directly to <strong>aslielectronics.com</strong> product pages.
+    </div>
+
+    <h2 style="font-size:16px;margin-bottom:12px;">Try asking the chatbot about:</h2>
+    <div class="demo-grid">
+      <a class="demo-card" href="#" onclick="return false;" id="suggestCameras">
+        <div class="cat">📹</div>
+        <h3>Security Cameras</h3>
+        <p>IP cameras, PTZ, WiFi, solar — all with links to product pages</p>
+        <span class="count">9 products</span>
+      </a>
+      <a class="demo-card" href="#" onclick="return false;" id="suggestNetworking">
+        <div class="cat">🌐</div>
+        <h3>Networking</h3>
+        <p>PoE switches, routers, access points, cabinets</p>
+        <span class="count">9 products</span>
+      </a>
+      <a class="demo-card" href="#" onclick="return false;" id="suggestAudio">
+        <div class="cat">🔊</div>
+        <h3>Audio / PA</h3>
+        <p>Amplifiers, ceiling speakers, Bluetooth audio</p>
+        <span class="count">5 products</span>
+      </a>
+      <a class="demo-card" href="#" onclick="return false;" id="suggestSmartHome">
+        <div class="cat">🏠</div>
+        <h3>Smart Home</h3>
+        <p>Door locks, video doorphones, smart switches</p>
+        <span class="count">7 products</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="https://aslielectronics.com" target="_blank">aslielectronics.com</a> &mdash; Qatar's trusted source for authentic security & smart solutions
+  </div>
+
+  <script src="asli-chatbot-widget.js"></script>
+  <script>
+    function simulateChat(text) {
+      const btn = document.getElementById('asliCbBtn')
+      const input = document.getElementById('asliCbInput')
+      const send = document.getElementById('asliCbSend')
+      if (!btn || !input) return
+      if (!btn.classList.contains('asli-cb-open')) btn.click()
+      setTimeout(() => {
+        input.value = text
+        send.click()
+      }, 600)
+    }
+    document.getElementById('suggestCameras').onclick = function(e) { e.preventDefault(); simulateChat('Show me security cameras') }
+    document.getElementById('suggestNetworking').onclick = function(e) { e.preventDefault(); simulateChat('Show me switches and routers') }
+    document.getElementById('suggestAudio').onclick = function(e) { e.preventDefault(); simulateChat('What audio amplifiers do you have?') }
+    document.getElementById('suggestSmartHome').onclick = function(e) { e.preventDefault(); simulateChat('Show me smart locks and doorphones') }
+    setTimeout(() => {
+      const btn = document.getElementById('asliCbBtn')
+      if (btn) btn.click()
+    }, 1000)
+  </script>
+</body>
+</html>
